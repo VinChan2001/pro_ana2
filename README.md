@@ -27,49 +27,55 @@ This project presents a comprehensive statistical analysis comparing the effecti
 
 The analysis provides strong statistical evidence (p < 0.001) that advertisements significantly outperform PSAs, delivering a 43.1% relative lift in conversions. This translates to 77 additional conversions per 10,000 users.
 
-### Visual Summary
+---
 
-![Conversion Comparison](ab_testing_project/visualizations/conversion_comparison.png)
-*Figure 1: Conversion rates and sample sizes by test group*
+## Visual Summary
 
-![Statistical Summary](ab_testing_project/visualizations/statistical_summary.png)
-*Figure 2: Comprehensive statistical analysis dashboard showing conversion rates with confidence intervals, effect size metrics, test results, and study design quality*
+### Figure 1: Conversion Rate Comparison
+![Conversion Comparison](visualizations/conversion_comparison.png)
 
-![Temporal Analysis](ab_testing_project/visualizations/temporal_analysis.png)
-*Figure 3: Conversion rate patterns by day of week and hour of day*
+*Side-by-side comparison showing conversion rates and sample sizes by test group. Advertisements achieve 2.55% conversion rate compared to PSA's 1.79%, with sample sizes of 564,577 and 23,524 users respectively.*
+
+### Figure 2: Statistical Summary Dashboard
+![Statistical Summary](visualizations/statistical_summary.png)
+
+*Comprehensive statistical analysis dashboard showing conversion rates with 95% confidence intervals, effect size metrics (relative lift: 43.1%, absolute difference: 0.77 pp, Cohen's h: 0.053), hypothesis test results (z-statistic: 7.3701, p-value < 0.000001), and study design quality metrics (power: 100%).*
+
+### Figure 3: Temporal Analysis
+![Temporal Analysis](visualizations/temporal_analysis.png)
+
+*Conversion rate patterns by day of week and hour of day. Advertisements consistently outperform PSAs across all days, with peak performance on Monday (3.32% vs 2.26%) and Tuesday (3.04% vs 1.44%). Hourly analysis shows conversion rates peak during afternoon hours (3-6 PM).*
 
 ---
 
 ## Project Structure
 
 ```
-pro_ana2/
-├── README.md                          # Project documentation
-├── .gitignore                         # Git configuration
+ab_testing_project/
+├── README.md                      # This file - project documentation
+├── .gitignore                     # Git ignore configuration
+├── requirements.txt               # Python dependencies
 │
-└── ab_testing_project/
-    ├── data/
-    │   └── raw/
-    │       └── marketing_AB.csv      # Dataset (588,101 rows, 21MB)
-    │
-    ├── src/
-    │   └── ab_test_utils.py          # Utility functions (7 functions)
-    │
-    ├── notebooks/
-    │   └── 01_initial_eda.ipynb      # Interactive exploratory analysis
-    │
-    ├── visualizations/                # Publication-quality visualizations
-    │   ├── conversion_comparison.png
-    │   ├── temporal_analysis.png
-    │   └── statistical_summary.png
-    │
-    ├── reports/
-    │   └── initial_findings.md       # Detailed findings report
-    │
-    ├── run_complete_analysis.py      # Main statistical analysis script
-    ├── create_visualizations.py      # Visualization generation script
-    ├── requirements.txt               # Python dependencies
-    └── .gitignore                     # Project-specific ignores
+├── data/
+│   └── raw/
+│       └── marketing_AB.csv      # Dataset (588,101 rows, 21MB)
+│
+├── src/
+│   └── ab_test_utils.py          # 7 utility functions for analysis
+│
+├── notebooks/
+│   └── 01_initial_eda.ipynb      # Interactive exploratory analysis
+│
+├── visualizations/                # Publication-quality figures (300 DPI)
+│   ├── conversion_comparison.png
+│   ├── statistical_summary.png
+│   └── temporal_analysis.png
+│
+├── reports/
+│   └── initial_findings.md       # Detailed findings report
+│
+├── run_complete_analysis.py      # Main statistical analysis script
+└── create_visualizations.py      # Visualization generation script
 ```
 
 ---
@@ -84,7 +90,8 @@ pro_ana2/
 ### Installation Steps
 
 ```bash
-# Navigate to project directory
+# Clone or download the repository
+git clone https://github.com/VinChan2001/ab_testing_project.git
 cd ab_testing_project
 
 # Install required packages
@@ -109,11 +116,9 @@ ipykernel==6.28.0
 
 ## Usage
 
-### Running the Complete Analysis
+### Quick Start: Run Complete Analysis
 
 ```bash
-cd ab_testing_project
-
 # Run statistical analysis
 python3 run_complete_analysis.py
 
@@ -121,20 +126,20 @@ python3 run_complete_analysis.py
 python3 create_visualizations.py
 ```
 
-The analysis script performs:
-1. Data loading and validation
+**The analysis script performs:**
+1. Data loading and validation (588,101 records)
 2. Exploratory data analysis
-3. Statistical hypothesis testing
-4. Effect size calculation
-5. Power analysis
-6. Segmentation analysis
-7. Business recommendations
+3. Two-proportion z-test for statistical significance
+4. Effect size calculation (Cohen's h)
+5. Statistical power analysis
+6. Segmentation analysis (by day and hour)
+7. Business impact recommendations
 
-The visualization script generates:
-1. Conversion rate comparison charts
-2. Temporal analysis (day/hour patterns)
+**The visualization script generates:**
+1. Conversion rate comparison chart
+2. Temporal analysis (daily/hourly patterns)
 3. Statistical summary dashboard
-4. Additional segmentation visualizations
+4. All saved at 300 DPI for publication quality
 
 ### Using Utility Functions
 
@@ -154,7 +159,7 @@ results = two_proportion_ztest(
     conversions2=420, n2=23524       # PSA group
 )
 
-# Display results
+# Display formatted results
 print_test_results(results)
 
 # Generate visualizations
@@ -165,7 +170,7 @@ plt.savefig('output.png', dpi=300, bbox_inches='tight')
 ### Interactive Analysis
 
 ```bash
-# Launch Jupyter notebook
+# Launch Jupyter notebook for interactive exploration
 jupyter notebook notebooks/01_initial_eda.ipynb
 ```
 
@@ -176,48 +181,47 @@ jupyter notebook notebooks/01_initial_eda.ipynb
 ### Dataset Description
 
 - **Total Records:** 588,101 users
+- **Time Period:** Marketing campaign period
 - **Features:** 7 columns
   - `user id`: Unique user identifier
   - `test group`: Experimental group ('ad' or 'psa')
-  - `converted`: Binary conversion outcome
+  - `converted`: Binary conversion outcome (True/False)
   - `total ads`: Total advertisements viewed
   - `most ads day`: Day with highest ad exposure
   - `most ads hour`: Hour with highest ad exposure
   - `Unnamed: 0`: Index column
-
-- **Data Quality:** Complete dataset with no missing values or duplicates
+- **Data Quality:** 100% complete (no missing values, no duplicates)
 
 ### Statistical Methods
 
 #### Two-Proportion Z-Test
 
 **Hypotheses:**
-- **H₀ (Null):** No difference in conversion rates between advertisement and PSA groups (p₁ = p₂)
-- **H₁ (Alternative):** Conversion rates differ between groups (p₁ ≠ p₂)
+- **H₀ (Null):** No difference in conversion rates (p₁ = p₂)
+- **H₁ (Alternative):** Conversion rates differ (p₁ ≠ p₂)
 
 **Test Statistic:**
-
 ```
 z = (p₁ - p₂) / SE
 
 where:
   p₁ = proportion of conversions in group 1
   p₂ = proportion of conversions in group 2
-  SE = sqrt(p_pooled * (1 - p_pooled) * (1/n₁ + 1/n₂))
+  SE = sqrt(p_pooled × (1 - p_pooled) × (1/n₁ + 1/n₂))
   p_pooled = (x₁ + x₂) / (n₁ + n₂)
 ```
 
 **Results:**
-- Z-statistic: 7.3701
-- P-value: < 0.000001
-- Decision: Reject H₀ at α = 0.05
-- Conclusion: Statistically significant difference exists
+- Z-statistic: **7.3701**
+- P-value: **< 0.000001**
+- Decision: **Reject H₀ at α = 0.05**
+- Conclusion: **Statistically significant difference exists**
 
 #### Effect Size (Cohen's h)
 
 **Formula:**
 ```
-h = 2 * (arcsin(√p₁) - arcsin(√p₂))
+h = 2 × (arcsin(√p₁) - arcsin(√p₂))
 ```
 
 **Interpretation:**
@@ -225,13 +229,13 @@ h = 2 * (arcsin(√p₁) - arcsin(√p₂))
 - 0.2 ≤ |h| < 0.5: Medium effect
 - |h| ≥ 0.5: Large effect
 
-**Result:** h = 0.0530 (Small effect)
+**Result:** h = **0.0530 (Small effect)**
 
 While the effect size is small, the large sample size provides high statistical power, and the relative improvement of 43.1% represents substantial business value.
 
 #### Statistical Power Analysis
 
-**Power:** 1.0000 (100%)
+**Power:** **1.0000 (100%)**
 
 The test achieves maximum statistical power, well exceeding the conventional threshold of 0.80. This indicates very high confidence in detecting the true difference between groups.
 
@@ -247,14 +251,15 @@ The test achieves maximum statistical power, well exceeding the conventional thr
 |-------|-------------|-------------|-----------------|
 | Advertisement | 564,577 | 14,423 | 2.55% |
 | PSA | 23,524 | 420 | 1.79% |
+| **Overall** | **588,101** | **14,843** | **2.52%** |
 
 **Statistical Test Results:**
 
-- **Difference:** 0.77 percentage points
+- **Absolute Difference:** 0.77 percentage points
 - **Relative Lift:** 43.09%
 - **95% Confidence Interval:** [0.60%, 0.94%]
 - **P-value:** < 0.000001
-- **Statistical Significance:** Yes (p < 0.05)
+- **Statistical Significance:** Yes (p < 0.05) ✓
 
 ### Segmentation Analysis
 
@@ -270,18 +275,18 @@ The test achieves maximum statistical power, well exceeding the conventional thr
 | Saturday | 2.13% | 1.40% | +0.73 pp |
 | Sunday | 2.46% | 2.06% | +0.40 pp |
 
-**Key Insight:** Advertisements consistently outperform PSAs across all days of the week, with the strongest effects observed on Monday and Tuesday.
+**Key Insight:** Advertisements consistently outperform PSAs across all days of the week, with the strongest effects observed on **Monday (+1.06 pp)** and **Tuesday (+1.60 pp)**.
 
 **Peak Conversion Hours:**
 
 Top 5 hours by conversion rate:
-- 16:00 (4 PM): 3.09% (Ad) vs 2.81% (PSA)
-- 15:00 (3 PM): 2.98% (Ad) vs 2.52% (PSA)
-- 18:00 (6 PM): 2.75% (Ad) vs 2.52% (PSA)
-- 21:00 (9 PM): 2.92% (Ad) vs 2.22% (PSA)
-- 19:00 (7 PM): 2.68% (Ad) vs 2.45% (PSA)
+- **16:00 (4 PM):** 3.09% (Ad) vs 2.81% (PSA) - +0.28 pp
+- **15:00 (3 PM):** 2.98% (Ad) vs 2.52% (PSA) - +0.46 pp
+- **21:00 (9 PM):** 2.92% (Ad) vs 2.22% (PSA) - +0.70 pp
+- **18:00 (6 PM):** 2.75% (Ad) vs 2.52% (PSA) - +0.23 pp
+- **19:00 (7 PM):** 2.68% (Ad) vs 2.45% (PSA) - +0.23 pp
 
-**Key Insight:** Conversion rates peak during afternoon and evening hours (3 PM - 9 PM).
+**Key Insight:** Conversion rates peak during **afternoon and evening hours (3 PM - 9 PM)**, suggesting optimal timing for ad campaigns.
 
 ---
 
@@ -290,128 +295,122 @@ Top 5 hours by conversion rate:
 ### 1. Primary Recommendation: Implement Advertisements
 
 **Justification:**
-- Statistically significant improvement (p < 0.001)
-- 43.1% relative lift in conversion rates
-- Consistent performance across all days and times
-- High statistical power (100%) provides confidence in results
+- ✓ Statistically significant improvement (p < 0.001)
+- ✓ 43.1% relative lift in conversion rates
+- ✓ Consistent performance across all days and times
+- ✓ High statistical power (100%) provides confidence in results
+- ✓ Absolute gain of 0.77 percentage points
 
 ### 2. Expected Business Impact
 
 **Per 10,000 Users:**
-- Advertisement Group: 255 conversions
-- PSA Group: 179 conversions
+- Advertisement Group: **255 conversions**
+- PSA Group: **179 conversions**
 - **Net Gain: 77 additional conversions (+43.1%)**
 
-**Scaling Example:**
+**Revenue Impact Projection:**
 
-| User Volume | Additional Conversions | Revenue Gain (at $100/conversion) |
-|-------------|----------------------|----------------------------------|
-| 100,000 | 770 | $77,000 |
-| 500,000 | 3,850 | $385,000 |
-| 1,000,000 | 7,700 | $770,000 |
+| User Volume | Additional Conversions | Revenue Gain @ $100/conversion | Revenue Gain @ $500/conversion |
+|-------------|----------------------|-------------------------------|-------------------------------|
+| 100,000 | 770 | $77,000 | $385,000 |
+| 500,000 | 3,850 | $385,000 | $1,925,000 |
+| 1,000,000 | 7,700 | $770,000 | $3,850,000 |
 
-### 3. Implementation Considerations
+### 3. Implementation Strategy
 
-**Cost-Benefit Analysis:**
+**Phase 1: Cost-Benefit Analysis**
 - Calculate cost per advertisement vs. PSA
 - Determine break-even conversion value
-- Estimate ROI based on customer lifetime value
+- Estimate ROI based on customer lifetime value (CLV)
+- Evaluate budget allocation for ad campaigns
 
-**Sample Size Imbalance:**
-- PSA group represents only 4% of total sample
-- Consider conducting follow-up test with balanced groups
-- Validate findings with additional PSA group data
+**Phase 2: Pilot Rollout**
+- Implement 80/20 split (80% ads, 20% PSAs) for validation
+- Monitor key metrics for 30 days
+- Compare actual vs. expected lift
 
-**Monitoring Requirements:**
-1. Establish KPI dashboard for continuous tracking
-2. Set up alerts for significant deviation from expected rates
-3. Conduct regular statistical process control checks
-4. Plan A/A test to validate measurement accuracy
+**Phase 3: Full Implementation**
+- Transition to 100% advertisement strategy
+- Optimize ad creative based on performance data
+- A/B test different ad variants for continuous improvement
 
-### 4. Risk Mitigation
+### 4. Monitoring Requirements
+
+1. **Establish KPI Dashboard** for continuous tracking:
+   - Daily/weekly conversion rates
+   - Cost per conversion
+   - ROI metrics
+   - User engagement metrics
+
+2. **Set up alerts** for significant deviations:
+   - Conversion rate drops below 2.3%
+   - Cost per conversion exceeds target
+   - Sample size insufficiency warnings
+
+3. **Conduct regular reviews:**
+   - Weekly performance reports
+   - Monthly statistical process control checks
+   - Quarterly A/A tests to validate measurement accuracy
+
+### 5. Risk Mitigation
 
 **Potential Concerns:**
-- Novelty effect may diminish over time
-- User fatigue with advertising exposure
-- External market conditions may affect results
-- Sample imbalance may affect generalizability
+- **Novelty effect:** Initial lift may diminish over time
+- **User fatigue:** Repeated ad exposure may reduce effectiveness
+- **Market changes:** External factors may impact results
+- **Sample imbalance:** PSA group represents only 4% of sample
 
 **Mitigation Strategies:**
-- Phased rollout with control group monitoring
-- Regular cohort analysis to detect trends
-- Periodic re-testing with balanced samples
-- Multi-variate testing to optimize ad content
+- Implement phased rollout with 20% control group
+- Conduct regular cohort analysis to detect trends
+- Periodic re-testing with balanced sample sizes
+- Multi-variate testing to optimize ad content and timing
+- Creative refresh every 30-60 days to combat ad fatigue
 
-### 5. Next Steps
+### 6. Next Steps
 
-1. **Financial Analysis:** Conduct detailed cost-benefit analysis with finance team
-2. **Stakeholder Approval:** Present findings to decision makers
-3. **Implementation Planning:** Design phased rollout strategy
-4. **Monitoring Setup:** Establish real-time analytics dashboard
-5. **Follow-up Testing:** Schedule 30/60/90 day reviews
+| Priority | Action Item | Owner | Timeline |
+|----------|------------|-------|----------|
+| HIGH | Financial cost-benefit analysis | Finance Team | Week 1 |
+| HIGH | Stakeholder presentation and approval | Data Science | Week 1-2 |
+| HIGH | Design phased rollout plan | Product Team | Week 2 |
+| MEDIUM | Establish monitoring dashboard | Analytics Team | Week 2-3 |
+| MEDIUM | Create ad creative variants | Marketing Team | Week 2-4 |
+| LOW | Schedule 30/60/90 day reviews | Project Manager | Week 3 |
 
 ---
 
 ## Technical Details
 
-### Utility Functions
+### Utility Functions (`src/ab_test_utils.py`)
 
-The `ab_test_utils.py` module provides:
+The module provides 7 core functions:
 
-1. **load_data(filepath)** - Load and validate dataset
-2. **get_conversion_stats(df, group_col, conversion_col)** - Calculate conversion metrics by group
-3. **two_proportion_ztest(conversions1, n1, conversions2, n2, alpha)** - Perform statistical hypothesis test
-4. **calculate_effect_size(p1, p2)** - Compute Cohen's h effect size
-5. **calculate_power(p1, p2, n1, n2, alpha)** - Calculate statistical power
-6. **print_test_results(results)** - Format and display test results
-7. **plot_conversion_comparison(df, group_col, conversion_col)** - Generate comparison visualizations
+1. **`load_data(filepath)`** - Load and validate dataset
+2. **`get_conversion_stats(df, group_col, conversion_col)`** - Calculate conversion metrics by group
+3. **`two_proportion_ztest(conversions1, n1, conversions2, n2, alpha)`** - Perform statistical hypothesis test
+4. **`calculate_effect_size(p1, p2)`** - Compute Cohen's h effect size
+5. **`calculate_power(p1, p2, n1, n2, alpha)`** - Calculate statistical power
+6. **`print_test_results(results)`** - Format and display test results
+7. **`plot_conversion_comparison(df, group_col, conversion_col)`** - Generate comparison visualizations
 
-### Data Validation
+### Data Validation Checks
 
-All analyses include checks for:
-- Missing values
-- Duplicate records
-- Data type consistency
-- Value range validity
-- Statistical assumption compliance
+All analyses include comprehensive validation:
+- ✓ Missing values detection
+- ✓ Duplicate records identification
+- ✓ Data type consistency verification
+- ✓ Value range validity checks
+- ✓ Statistical assumption compliance testing
 
 ### Reproducibility
 
 All analyses are fully reproducible:
-- Fixed random seeds (where applicable)
-- Documented software versions
-- Complete parameter specifications
-- Version-controlled code
-
----
-
-## Visualizations
-
-The analysis generates three publication-quality visualizations (300 DPI):
-
-### 1. Conversion Rate Comparison
-![Conversion Comparison](ab_testing_project/visualizations/conversion_comparison.png)
-
-Shows side-by-side comparison of:
-- Conversion rates by test group
-- Sample size distribution
-
-### 2. Statistical Summary Dashboard
-![Statistical Summary](ab_testing_project/visualizations/statistical_summary.png)
-
-Comprehensive view including:
-- Conversion rates with 95% confidence intervals
-- Effect size metrics (relative lift, absolute difference, Cohen's h)
-- Statistical test results (z-statistic, p-value, decision)
-- Study design quality (power, sample sizes)
-
-### 3. Temporal Analysis
-![Temporal Analysis](ab_testing_project/visualizations/temporal_analysis.png)
-
-Temporal patterns showing:
-- Conversion rate by day of week
-- Conversion rate by hour of day
-- Comparison across both test groups
+- ✓ Fixed random seeds (where applicable)
+- ✓ Documented software versions
+- ✓ Complete parameter specifications
+- ✓ Version-controlled code
+- ✓ Deterministic outputs
 
 ---
 
@@ -419,19 +418,33 @@ Temporal patterns showing:
 
 ### Assumptions
 
-1. **Independence:** Users are independently assigned to groups
+1. **Independence:** Users are independently assigned to test groups
 2. **Random Assignment:** Group assignment is random and unbiased
-3. **Stable Population:** User population characteristics remain constant during test
-4. **No Spillover:** Exposure to one condition doesn't affect the other
+3. **Stable Population:** User characteristics remain constant during test period
+4. **No Spillover:** Exposure to one condition doesn't affect the other group
 5. **Accurate Measurement:** Conversion tracking is reliable and complete
 
 ### Limitations
 
 1. **Sample Imbalance:** PSA group is significantly smaller (4% vs 96%)
-2. **Time Period:** Analysis based on single time period; seasonal effects unknown
+   - *Impact:* Higher variance in PSA estimates
+   - *Mitigation:* Conduct follow-up test with balanced groups
+
+2. **Time Period:** Analysis based on single time period
+   - *Impact:* Seasonal effects unknown
+   - *Mitigation:* Repeat analysis across multiple time periods
+
 3. **External Validity:** Results may not generalize to different contexts
-4. **Missing Covariates:** User demographics and other potential confounders not analyzed
-5. **Effect Size:** Small Cohen's h suggests modest practical significance despite statistical significance
+   - *Impact:* Limited applicability to other user populations
+   - *Mitigation:* Conduct similar tests in different markets
+
+4. **Missing Covariates:** User demographics not analyzed
+   - *Impact:* Potential confounding variables unaccounted for
+   - *Mitigation:* Collect and analyze demographic data in future tests
+
+5. **Effect Size:** Small Cohen's h (0.053)
+   - *Impact:* Modest practical significance despite statistical significance
+   - *Consideration:* Large sample size compensates; business impact still substantial
 
 ### Threats to Validity
 
@@ -443,7 +456,7 @@ Temporal patterns showing:
 **External Validity:**
 - Population validity: May not generalize to different user bases
 - Ecological validity: Test environment may differ from production
-- Temporal validity: Results may change over time
+- Temporal validity: Results may change over time or seasons
 
 ---
 
@@ -451,31 +464,32 @@ Temporal patterns showing:
 
 ### Statistical Methods
 
-1. **Two-Proportion Z-Test:** Agresti, A. (2013). Categorical Data Analysis. Wiley.
-2. **Effect Size:** Cohen, J. (1988). Statistical Power Analysis for the Behavioral Sciences. Routledge.
-3. **Power Analysis:** Murphy, K. R., & Myors, B. (2004). Statistical Power Analysis. Routledge.
+1. Agresti, A. (2013). *Categorical Data Analysis* (3rd ed.). Wiley.
+2. Cohen, J. (1988). *Statistical Power Analysis for the Behavioral Sciences* (2nd ed.). Routledge.
+3. Murphy, K. R., & Myors, B. (2004). *Statistical Power Analysis: A Simple and General Model for Traditional and Modern Hypothesis Tests* (2nd ed.). Routledge.
 
 ### A/B Testing Best Practices
 
-1. Kohavi, R., Tang, D., & Xu, Y. (2020). Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing. Cambridge University Press.
-2. King, R., Churchill, E. F., & Tan, C. (2017). Designing with Data. O'Reilly Media.
+1. Kohavi, R., Tang, D., & Xu, Y. (2020). *Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing*. Cambridge University Press.
+2. King, R., Churchill, E. F., & Tan, C. (2017). *Designing with Data: Improving the User Experience with A/B Testing*. O'Reilly Media.
 
-### Python Libraries
+### Python Libraries Documentation
 
-- pandas: McKinney, W. (2010). Data Structures for Statistical Computing in Python
-- scipy: Virtanen, P., et al. (2020). SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python
-- statsmodels: Seabold, S., & Perktold, J. (2010). Statsmodels: Econometric and Statistical Modeling with Python
+- **pandas:** McKinney, W. (2010). Data Structures for Statistical Computing in Python
+- **scipy:** Virtanen, P., et al. (2020). SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python
+- **statsmodels:** Seabold, S., & Perktold, J. (2010). Statsmodels: Econometric and Statistical Modeling with Python
 
 ---
 
 ## Project Information
 
+**Project Name:** Marketing A/B Testing Analysis
+**Version:** 1.0
 **Analysis Date:** October 2025
 **Dataset Size:** 588,101 users
-**Analysis Status:** Complete
-**Version:** 1.0
+**Status:** Complete and production-ready ✓
 
-### Analysis Components
+### Analysis Checklist
 
 - [x] Exploratory Data Analysis
 - [x] Data quality assessment
@@ -485,6 +499,7 @@ Temporal patterns showing:
 - [x] Segmentation analysis
 - [x] Visualization generation
 - [x] Business recommendations
+- [x] Documentation
 
 ---
 
@@ -494,14 +509,16 @@ This project is intended for educational and analytical purposes.
 
 ---
 
-## Contact
+## Contact & Additional Resources
 
-For questions or issues regarding this analysis:
-- Review detailed findings in `ab_testing_project/reports/initial_findings.md`
-- Explore interactive notebook in `ab_testing_project/notebooks/01_initial_eda.ipynb`
-- Examine utility functions in `ab_testing_project/src/ab_test_utils.py`
+**Documentation:**
+- Detailed findings: `reports/initial_findings.md`
+- Interactive analysis: `notebooks/01_initial_eda.ipynb`
+- Utility functions: `src/ab_test_utils.py`
+
+**Repository:** [github.com/VinChan2001/ab_testing_project](https://github.com/VinChan2001/ab_testing_project)
 
 ---
 
-**Last Updated:** October 29, 2025
-**Status:** Complete and production-ready
+**Last Updated:** November 4, 2025
+**Status:** ✓ Complete and production-ready
