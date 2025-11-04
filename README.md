@@ -27,6 +27,17 @@ This project presents a comprehensive statistical analysis comparing the effecti
 
 The analysis provides strong statistical evidence (p < 0.001) that advertisements significantly outperform PSAs, delivering a 43.1% relative lift in conversions. This translates to 77 additional conversions per 10,000 users.
 
+### Visual Summary
+
+![Conversion Comparison](ab_testing_project/visualizations/conversion_comparison.png)
+*Figure 1: Conversion rates and sample sizes by test group*
+
+![Statistical Summary](ab_testing_project/visualizations/statistical_summary.png)
+*Figure 2: Comprehensive statistical analysis dashboard showing conversion rates with confidence intervals, effect size metrics, test results, and study design quality*
+
+![Temporal Analysis](ab_testing_project/visualizations/temporal_analysis.png)
+*Figure 3: Conversion rate patterns by day of week and hour of day*
+
 ---
 
 ## Project Structure
@@ -47,18 +58,16 @@ pro_ana2/
     ├── notebooks/
     │   └── 01_initial_eda.ipynb      # Interactive exploratory analysis
     │
-    ├── visualizations/
+    ├── visualizations/                # Publication-quality visualizations
     │   ├── conversion_comparison.png
     │   ├── temporal_analysis.png
-    │   ├── statistical_summary.png
-    │   ├── conversion_by_day.png
-    │   └── initial_eda_overview.png
+    │   └── statistical_summary.png
     │
     ├── reports/
     │   └── initial_findings.md       # Detailed findings report
     │
-    ├── run_complete_analysis.py      # Main statistical analysis
-    ├── create_visualizations.py      # Generate all visualizations
+    ├── run_complete_analysis.py      # Main statistical analysis script
+    ├── create_visualizations.py      # Visualization generation script
     ├── requirements.txt               # Python dependencies
     └── .gitignore                     # Project-specific ignores
 ```
@@ -378,14 +387,31 @@ All analyses are fully reproducible:
 
 ## Visualizations
 
-### Conversion Rate Comparison
+The analysis generates three publication-quality visualizations (300 DPI):
 
-The analysis generates professional visualizations showing:
-- Side-by-side conversion rate comparison
-- Sample size distribution by group
-- Temporal patterns (daily and hourly)
+### 1. Conversion Rate Comparison
+![Conversion Comparison](ab_testing_project/visualizations/conversion_comparison.png)
 
-All visualizations are saved at 300 DPI for publication quality.
+Shows side-by-side comparison of:
+- Conversion rates by test group
+- Sample size distribution
+
+### 2. Statistical Summary Dashboard
+![Statistical Summary](ab_testing_project/visualizations/statistical_summary.png)
+
+Comprehensive view including:
+- Conversion rates with 95% confidence intervals
+- Effect size metrics (relative lift, absolute difference, Cohen's h)
+- Statistical test results (z-statistic, p-value, decision)
+- Study design quality (power, sample sizes)
+
+### 3. Temporal Analysis
+![Temporal Analysis](ab_testing_project/visualizations/temporal_analysis.png)
+
+Temporal patterns showing:
+- Conversion rate by day of week
+- Conversion rate by hour of day
+- Comparison across both test groups
 
 ---
 
